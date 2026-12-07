@@ -1,6 +1,6 @@
 const tg = window.Telegram?.WebApp;
 
-const API_URL = 'https://club-newyear-backend-production.up.railway.app';
+const API_URL = 'https://test-backend-production-dab2725c.up.railway.app';
 
 // Административная песочница открыток: ?sandbox=1
 const sandboxMode =
