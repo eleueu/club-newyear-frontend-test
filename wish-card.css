@@ -1,0 +1,188 @@
+/* ---------- Обычная полученная открытка ---------- */
+
+.received-postcard {
+  position: relative !important;
+  display: block !important;
+  box-sizing: border-box !important;
+
+  width: 100% !important;
+  min-height: 0 !important;
+  aspect-ratio: 1056 / 1490;
+
+  padding: 0 !important;
+  overflow: hidden !important;
+
+  background-color: transparent !important;
+  background-image: var(--wish-card-image) !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100% !important;
+
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  color: var(--wish-card-ink, var(--ink, #000000));
+}
+
+.received-postcard::before,
+.received-postcard::after {
+  display: none !important;
+  content: none !important;
+}
+
+.received-postcard h2,
+.received-postcard h3 {
+  display: none !important;
+}
+
+/* Пожелание */
+
+.received-postcard #received-wish-text {
+  position: absolute !important;
+
+  top: 25% !important;
+  left: 14% !important;
+  width: 72% !important;
+  height: 43% !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  box-sizing: border-box !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+
+  color: var(--wish-card-ink, var(--ink, #000000)) !important;
+  font-family: var(--font-hand, "Florisel Script", cursive) !important;
+  font-size: var(--wish-font-size, 20px) !important;
+  font-weight: normal !important;
+  line-height: var(--wish-line-height, 1) !important;
+  text-align: center !important;
+
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+  overflow: hidden !important;
+}
+
+.received-postcard .divider {
+  display: none !important;
+}
+
+/* Состояния открытки */
+
+.received-postcard[data-wish-state="pending"] {
+  background-image: none !important;
+}
+
+.received-postcard[data-wish-state="pending"] #received-wish-text,
+.received-postcard[data-wish-state="pending"] #received-wish-signature,
+.received-postcard[data-wish-state="ready"] #received-wish-text,
+.received-postcard[data-wish-state="ready"] #received-wish-signature {
+  visibility: hidden !important;
+}
+
+/* Подпись */
+
+.received-postcard #received-wish-signature {
+  position: absolute !important;
+
+  top: 79% !important;
+  left: 14% !important;
+  width: 72% !important;
+  height: 17% !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  box-sizing: border-box !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+
+  color: var(--wish-card-ink, var(--ink, #000000)) !important;
+  font-family: var(--font-hand, "Florisel Script", cursive) !important;
+  font-size: var(--wish-font-size, 18px) !important;
+  font-weight: normal !important;
+  line-height: var(--wish-line-height, 1) !important;
+  text-align: center !important;
+
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+  overflow: hidden !important;
+}
+
+/* ---------- Переключатель административной песочницы ---------- */
+
+.sandbox-switcher {
+  margin: 0 auto 14px;
+  padding: 0;
+  text-align: center;
+  color: var(--paper, #ffeccf);
+}
+
+.sandbox-switcher-caption {
+  margin: 0 0 8px;
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 236, 207, 0.7);
+}
+
+.sandbox-switcher-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.sandbox-switcher-button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+
+  border: 1px solid rgba(255, 236, 207, 0.55);
+  border-radius: 50%;
+
+  background: transparent;
+  color: rgba(255, 236, 207, 0.85);
+
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.sandbox-switcher-button[aria-pressed="true"] {
+  background: rgba(255, 236, 207, 0.9);
+  color: #000433;
+  border-color: rgba(255, 236, 207, 0.9);
+}
+
+.sandbox-switcher-button:focus-visible {
+  outline: 2px solid var(--paper, #ffeccf);
+  outline-offset: 3px;
+}
+
+.sandbox-switcher-current {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.3;
+  color: rgba(255, 236, 207, 0.75);
+}

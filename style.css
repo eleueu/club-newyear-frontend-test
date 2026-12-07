@@ -1,0 +1,944 @@
+/* ---------- Шрифты ---------- */
+
+@font-face {
+  font-family: 'PP Right Gothic';
+  src: url('./fonts/rightgothic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Florisel Script';
+  src: url('./fonts/florisel.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Lumios Typewriter';
+  src: url('./fonts/LumiosTypewriter-Old.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --navy: #000433;
+  --glow: rgba(244, 196, 145, 0.8);
+  --paper: #ffeccf;
+  --ink: #000000;
+  --muted: rgba(0, 0, 0, 0.5);
+  --line: #413c5b;
+  --red: #ff2a02;
+  --stamp: #7b292d;
+  --stamp-light: rgba(123, 41, 45, 0.72);
+
+  --font-text: 'PP Right Gothic', 'Literata', Georgia, serif;
+  --font-hand: 'Florisel Script', 'Great Vibes', cursive;
+  --font-typewriter: 'Lumios Typewriter', monospace;
+
+  --row: 28px;
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html { background: var(--navy); }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background: var(--navy);
+  color: #fff;
+  font-family: var(--font-text);
+}
+
+h1, h2, h3, p { margin: 0; }
+
+.app {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 393px;
+  margin: 0 auto;
+  padding: 12px clamp(22px, 10vw, 40px) 12px;
+}
+
+/* ---------- Музыка ---------- */
+
+.music-toggle {
+  position: fixed;
+  top: auto;
+  right: 16px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  z-index: 50;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: rgba(0, 4, 51, 0.8);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.music-toggle img { display: block; }
+
+.music-toggle .icon-on,
+.music-toggle.is-playing .icon-off { display: none; }
+
+.music-toggle.is-playing .icon-on { display: block; }
+
+.music-message {
+  position: fixed;
+  top: auto;
+  bottom: calc(23px + env(safe-area-inset-bottom));
+  left: 16px;
+  right: 68px;
+  z-index: 49;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--paper);
+  text-align: right;
+  pointer-events: none;
+}
+
+.music-message:empty { display: none; }
+
+/* ---------- Новогодняя гирлянда ---------- */
+
+.top-garland {
+  position: absolute;
+  top: -32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: block;
+  width: 100vw;
+  max-width: 393px;
+  height: auto;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ---------- Шапка ---------- */
+
+.header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding-top: 35px;
+}
+
+.header h1 {
+  position: relative;
+  height: 62px;
+  line-height: 0;
+}
+
+.header h1 img {
+  position: absolute;
+  top: 28px;
+  left: calc(50% + 2px);
+  width: 98.2vw;
+  max-width: 386px;
+  height: auto;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.header p {
+  position: relative;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.1;
+  text-shadow: 0 0 15px var(--glow), 0 0 20px #f5e9d3;
+}
+
+/* ---------- Открытка ---------- */
+
+.postcard-wrap {
+  position: relative;
+  margin-top: 24px;
+}
+
+.postcard {
+  position: relative;
+  min-height: 400px;
+  padding: 28px clamp(22px, 9vw, 36px) 28px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.postcard::before,
+.postcard::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  --hole: radial-gradient(circle closest-side, var(--navy) 95%, transparent 100%);
+}
+
+.postcard::before {
+  inset: -6.5px -10.5px;
+  background:
+    var(--hole) left top / 21px 13px,
+    var(--hole) left bottom / 21px 13px;
+  background-repeat: round no-repeat;
+}
+
+.postcard::after {
+  inset: -10.5px -6.5px;
+  background:
+    var(--hole) left top / 13px 21px,
+    var(--hole) right top / 13px 21px;
+  background-repeat: no-repeat round;
+}
+
+.postcard h2,
+.postcard h3 {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.subtitle {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.1;
+  color: var(--muted);
+}
+
+/* Линованное поле */
+
+.lines {
+  display: block;
+  width: calc(100% + 16px);
+  min-height: calc(var(--row) * 7 + 16px);
+  margin: -3px -8px -5px;
+  padding: 8px;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background:
+    linear-gradient(
+      to bottom,
+      transparent calc(var(--row) - 0.5px),
+      var(--line) calc(var(--row) - 0.5px)
+    )
+    8px -1px / calc(100% - 16px) var(--row) repeat-y;
+  color: var(--ink);
+  font-family: var(--font-hand);
+  font-size: 24px;
+  line-height: var(--row);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+textarea.lines {
+  height: calc(var(--row) * 7 + 16px);
+  min-height: calc(var(--row) * 7 + 16px);
+  overflow: hidden;
+  resize: none;
+  caret-color: var(--red);
+}
+
+.counter {
+  position: relative;
+  text-align: right;
+  font-size: 12px;
+  line-height: 1.1;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.divider {
+  height: 1px;
+  margin: 26px 0 12px;
+  background: var(--red);
+}
+
+/* ---------- Подпись ---------- */
+
+.signature-field {
+  position: relative;
+  min-height: 26px;
+  margin-top: 4px;
+}
+
+.signature-field label,
+.signature-saved {
+  display: block;
+  font-size: 12px;
+  line-height: 1.1;
+  color: var(--muted);
+}
+
+.signature-saved {
+  max-width: 220px;
+  margin-top: 4px;
+  min-height: 26px;
+}
+
+.signature-saved.is-signed {
+  color: var(--ink);
+  font-family: var(--font-hand);
+  font-size: 24px;
+  line-height: 26px;
+  overflow-wrap: anywhere;
+}
+
+.signature-field input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-hand);
+  font-size: 24px;
+  caret-color: var(--red);
+}
+
+.signature-field input:focus,
+.signature-field input:not(:placeholder-shown) {
+  border-bottom-color: var(--line);
+}
+
+.signature-field input:focus + label,
+.signature-field input:not(:placeholder-shown) + label {
+  visibility: hidden;
+}
+
+.loading {
+  min-height: 344px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ---------- Почтовый штамп статуса ---------- */
+
+.badge {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 16px;
+  padding: 9px 16px;
+  text-align: center;
+  white-space: normal;
+}
+
+.badge.pending {
+  position: relative;
+  padding: 23px 16px 11px;
+  border: 1px solid rgba(123, 41, 45, 0.85);
+  outline: 1px solid rgba(123, 41, 45, 0.65);
+  outline-offset: -5px;
+  border-radius: 2px;
+  background: #f5e5d5;
+  color: var(--stamp);
+  font-family: var(--font-typewriter);
+  font-size: 13px;
+  font-weight: normal;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  filter: drop-shadow(0 2px 3px rgba(0, 4, 51, 0.12));
+  transform: rotate(-0.7deg);
+}
+
+.badge.pending::before {
+  content: 'ПОЧТА';
+  position: absolute;
+  top: 5px;
+  left: 0;
+  right: 0;
+  color: var(--stamp-light);
+  font-family: var(--font-typewriter);
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-align: center;
+}
+
+/* ---------- Экран одобренного письма ---------- */
+
+.approved-view {
+  margin-top: 10px;
+  padding: 8px 0 20px;
+  color: var(--paper);
+  text-align: center;
+  text-shadow: 0 0 15px var(--glow);
+}
+
+.approved-view h2 {
+  margin-bottom: 18px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+
+/* ---------- Конверт ---------- */
+
+.envelope {
+  position: relative;
+  width: 100%;
+  max-width: 310px;
+  aspect-ratio: 1.52 / 1;
+  margin: 0 auto 22px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 0;
+  border-radius: 1px;
+
+  /* Текстура бумаги и линии сгиба */
+  background-image:
+    linear-gradient(
+      145deg,
+      transparent 49.7%,
+      rgba(105, 68, 42, 0.13) 50%,
+      transparent 50.5%
+    ),
+    linear-gradient(
+      215deg,
+      transparent 49.7%,
+      rgba(105, 68, 42, 0.13) 50%,
+      transparent 50.5%
+    ),
+    url('./assets/paper-texture.png');
+  background-size: 100% 100%, 100% 100%, cover;
+  background-position: center, center, center;
+  background-repeat: no-repeat;
+
+  /* Мягкий объём */
+  box-shadow:
+    0 9px 14px rgba(0, 0, 0, 0.16),
+    inset 0 1px 3px rgba(255, 255, 255, 0.45),
+    inset 0 -3px 5px rgba(94, 55, 30, 0.10);
+
+  transform: rotate(-1.5deg);
+  transform-origin: center;
+  text-shadow: none;
+}
+
+/* Лёгкая фактура и внутренний объём */
+
+.envelope::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.16),
+      transparent 42%,
+      rgba(102, 62, 32, 0.06)
+    );
+}
+
+/* Клапан убран, линии сгиба сохранены в фоне конверта */
+
+.envelope-flap {
+  display: none;
+}
+
+/* Круглый почтовый штамп */
+
+.envelope-postmark {
+  position: absolute;
+  top: 4%;
+  right: 5%;
+  z-index: 5;
+
+  display: flex;
+  width: 112px;
+  height: 112px;
+  padding: 11px 8px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  border: 2px solid rgba(123, 41, 45, 0.78);
+  border-radius: 50%;
+  outline: 1px solid rgba(123, 41, 45, 0.55);
+  outline-offset: -6px;
+
+  color: var(--stamp);
+  font-family: var(--font-typewriter);
+  text-align: center;
+  line-height: 1.2;
+  transform: rotate(7deg);
+  opacity: 0.94;
+}
+
+.postmark-club {
+  display: block;
+  font-size: 7.5px;
+  letter-spacing: 0.035em;
+  line-height: 1.35;
+}
+
+.postmark-main {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 0.045em;
+  line-height: 1.25;
+}
+
+.postmark-date {
+  display: block;
+  font-size: 8.5px;
+  letter-spacing: 0.04em;
+}
+
+/* Сургучная печать */
+
+.envelope-seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 6;
+
+  display: block;
+  width: 74px;
+  height: 74px;
+  object-fit: contain;
+
+  filter: none;
+  box-shadow: none;
+
+  /* Наклон конверта уже передаётся изображению */
+  transform: translate(-50%, -50%);
+}
+
+/* Текст под конвертом */
+
+.approved-view > p {
+  max-width: 300px;
+  margin: 0 auto;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ---------- Кнопки и сообщения ---------- */
+
+.action {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 24px;
+  padding: 8px 12px;
+  border: 0.5px solid rgba(255, 255, 255, 0.7);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.01);
+  color: #fff;
+  font-family: var(--font-text);
+  font-size: clamp(17px, 5.1vw, 20px);
+  font-weight: 500;
+  box-shadow: 0 0 15px var(--glow);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.action:active { transform: scale(0.98); }
+.action:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.action:focus-visible,
+.music-toggle:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 3px;
+}
+
+.confirm {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.confirm .action { margin-top: 14px; }
+.action.secondary { box-shadow: none; }
+
+.notice {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--paper);
+  text-wrap: balance;
+}
+
+.notice:empty { display: none; }
+
+footer {
+  margin-top: 4px;
+  text-align: center;
+  line-height: 0;
+}
+
+/* ---------- Модальные окна ---------- */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 4, 51, 0.78);
+  backdrop-filter: blur(4px);
+  animation: modalFade 0.2s ease;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 340px;
+  padding: 26px 22px 22px;
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1px rgba(244, 196, 145, 0.55),
+    0 0 30px var(--glow),
+    0 20px 60px rgba(0, 0, 0, 0.5);
+  text-align: center;
+  animation: modalPop 0.25s ease;
+}
+
+.modal-card h2 {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+
+.modal-card p {
+  font-size: 13px;
+  line-height: 1.55;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+
+.modal-card p:last-of-type { margin-bottom: 4px; }
+
+.modal-card .action {
+  margin-top: 18px;
+  color: var(--navy);
+  background: rgba(0, 4, 51, 0.04);
+  border: 0.5px solid rgba(0, 4, 51, 0.35);
+  box-shadow: none;
+}
+
+@keyframes modalFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal,
+  .modal-card { animation: none; }
+  .action { transition: none; }
+}
+
+/* ---------- Падающий снег ---------- */
+
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snow-layer {
+  position: absolute;
+  top: -100vh;
+  left: 0;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+  pointer-events: none;
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.tiny {
+  width: 1px;
+  height: 1px;
+  opacity: 0.55;
+  box-shadow:
+    5vw 8vh white, 12vw 42vh white, 19vw 75vh white,
+    27vw 18vh white, 34vw 55vh white, 41vw 88vh white,
+    49vw 30vh white, 56vw 67vh white, 64vw 12vh white,
+    72vw 49vh white, 80vw 82vh white, 88vw 25vh white,
+    96vw 61vh white, 15vw 92vh white, 61vw 95vh white;
+}
+
+.tiny-a { animation-duration: 48s; }
+.tiny-b { animation-duration: 48s; animation-delay: -24s; }
+
+.small {
+  width: 2px;
+  height: 2px;
+  opacity: 0.7;
+  box-shadow:
+    9vw 22vh white, 23vw 62vh white, 38vw 7vh white,
+    52vw 44vh white, 67vw 84vh white, 83vw 31vh white,
+    94vw 72vh white, 17vw 86vh white, 45vw 76vh white,
+    75vw 5vh white, 31vw 35vh white, 59vw 57vh white;
+}
+
+.small-a { animation-duration: 52s; }
+.small-b { animation-duration: 52s; animation-delay: -26s; }
+
+.medium {
+  width: 3px;
+  height: 3px;
+  opacity: 0.75;
+  box-shadow:
+    14vw 12vh white, 36vw 48vh white, 58vw 18vh white,
+    78vw 65vh white, 92vw 38vh white, 5vw 78vh white,
+    47vw 92vh white, 69vw 42vh white;
+}
+
+.medium-a { animation-duration: 56s; }
+.medium-b { animation-duration: 56s; animation-delay: -28s; }
+
+.large {
+  width: 5px;
+  height: 5px;
+  opacity: 0.65;
+  box-shadow:
+    21vw 32vh white, 63vw 76vh white, 89vw 14vh white,
+    42vw 58vh white, 8vw 91vh white;
+}
+
+.large-a { animation-duration: 60s; }
+.large-b { animation-duration: 60s; }
+
+@keyframes snowfall {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(3vw, 200vh, 0); }
+}
+
+/* ---------- Узкие экраны ---------- */
+
+@media (max-width: 350px) {
+  .envelope-postmark {
+    width: 112px;
+    height: 112px;
+    padding: 11px 7px;
+    gap: 5px;
+  }
+
+  .postmark-club { font-size: 7px; }
+  .postmark-main { font-size: 13px; }
+  .postmark-date { font-size: 8px; }
+
+  .envelope-seal {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+
+/* ---------- Полученная открытка ---------- */
+
+.approved-view .action {
+  margin-top: 24px;
+}
+
+.received-card-view {
+  position: relative;
+  margin-top: 24px;
+  padding-bottom: 12px;
+}
+
+.received-postcard {
+  min-height: 400px;
+}
+
+.received-postcard h2 {
+  margin-bottom: 8px;
+}
+
+.received-postcard .lines {
+  min-height: calc(var(--row) * 7 + 16px);
+}
+
+.received-postcard .signature-saved {
+  min-height: 26px;
+}
+
+.received-video-card {
+  color: var(--paper);
+  text-align: center;
+}
+
+/* Видео подгоняется под свои пропорции: вертикальное остаётся
+   вертикальным и без чёрных полей по бокам */
+.received-video-card video {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 70vh;
+  margin: 0 auto;
+  background: #000;
+  border-radius: 3px;
+  box-shadow: 0 0 20px rgba(244, 196, 145, 0.25);
+}
+
+/* Подпись под видео: «Имя Фамилия, Член Клуба классической музыки МГУ» */
+.video-caption {
+  max-width: 300px;
+  margin: 16px auto 0;
+  font-size: 15px;
+  line-height: 1.4;
+  text-wrap: balance;
+  text-shadow: 0 0 15px var(--glow);
+}
+
+/* Скачивание — второстепенное действие: тихая ссылка, а не кнопка */
+.card-download {
+  display: block;
+  width: fit-content;
+  margin: 20px auto 0;
+  padding: 8px 6px;
+  color: rgba(255, 236, 207, 0.6);
+  font-size: 13px;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-decoration-thickness: 0.5px;
+  text-underline-offset: 3px;
+}
+
+.card-download:active { color: var(--paper); }
+
+.card-download:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 3px;
+}
+
+.received-card-view > .action {
+  margin-top: 24px;
+}
+
+
+/* ---------- Открытие конверта ---------- */
+
+/* Пока открытка готовится, печать мягко пульсирует */
+.approved-view.is-waiting .envelope-seal {
+  animation: sealPulse 1.3s ease-in-out infinite;
+}
+
+@keyframes sealPulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    filter: drop-shadow(0 0 0 rgba(244, 196, 145, 0));
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.06);
+    filter: drop-shadow(0 0 10px rgba(244, 196, 145, 0.9));
+  }
+}
+
+/* Печать вспыхивает и исчезает, конверт уходит вниз */
+.approved-view.is-opening {
+  pointer-events: none;
+}
+
+.approved-view.is-opening h2,
+.approved-view.is-opening > p,
+.approved-view.is-opening .action {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.approved-view.is-opening .envelope-seal {
+  animation: sealBreak 0.55s ease-out both;
+}
+
+.approved-view.is-opening .envelope {
+  animation: envelopeFly 0.95s ease-in 0.4s both;
+}
+
+@keyframes sealBreak {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    filter: drop-shadow(0 0 0 rgba(244, 196, 145, 0));
+  }
+  35% {
+    transform: translate(-50%, -50%) scale(1.18);
+    filter: drop-shadow(0 0 14px rgba(244, 196, 145, 0.95));
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 0;
+    filter: drop-shadow(0 0 22px rgba(244, 196, 145, 0));
+  }
+}
+
+@keyframes envelopeFly {
+  0% {
+    transform: rotate(-1.5deg) translateY(0) scale(1);
+    opacity: 1;
+  }
+  20% {
+    transform: rotate(-2.5deg) translateY(-12px) scale(1.03);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(-9deg) translateY(70vh) scale(0.9);
+    opacity: 0;
+  }
+}
+
+/* ---------- Мягкое появление открытки ---------- */
+
+.received-card-view.is-revealing .postcard-wrap,
+.received-card-view.is-revealing .received-video-card,
+.received-card-view.is-revealing .card-download {
+  animation: cardReveal 0.8s ease-out both;
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .approved-view.is-waiting .envelope-seal {
+    animation: none;
+  }
+}

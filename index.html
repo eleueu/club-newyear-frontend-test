@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000433">
+  <title>Новогодняя почта Клуба классической музыки МГУ</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="wish-card.css">
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="wish-card-renderer.js" defer></script>
+  <script src="script.js" defer></script>  
+</head>
+
+<body>
+  <button
+    id="music-toggle"
+    class="music-toggle"
+    type="button"
+    aria-label="Включить музыку"
+    aria-pressed="false"
+  >
+    <img class="icon-off" src="assets/no_volume.svg?v=9" width="44" height="44" alt="">
+    <img class="icon-on" src="assets/volume.svg?v=9" width="44" height="44" alt="">
+  </button>
+
+  <p id="music-message" class="music-message" role="status"></p>
+
+  <div class="snow" aria-hidden="true">
+    <div class="snow-layer tiny tiny-a"></div>
+    <div class="snow-layer tiny tiny-b"></div>
+    <div class="snow-layer small small-a"></div>
+    <div class="snow-layer small small-b"></div>
+    <div class="snow-layer medium medium-a"></div>
+    <div class="snow-layer medium medium-b"></div>
+    <div class="snow-layer large large-a"></div>
+    <div class="snow-layer large large-b"></div>
+  </div>
+
+  <main class="app">
+    <img class="top-garland" src="assets/garland.png" alt="">
+
+    <header class="header">
+      <h1>
+        <img src="assets/title.png?v=9" width="386" height="106" alt="Новогодняя почта">
+      </h1>
+      <p>Клуба классической<br>музыки МГУ</p>
+    </header>
+
+    <div class="postcard-wrap" id="postcard-wrap">
+      <div id="wish-badge" class="badge" role="status" hidden></div>
+
+      <section class="postcard" id="postcard">
+        <p id="loading" class="loading">Загружаем почту…</p>
+
+        <div id="wish-view" hidden>
+          <h2>Ваше пожелание</h2>
+          <p class="subtitle">&nbsp;</p>
+          <p id="saved-wish" class="lines"></p>
+          <p class="counter">&nbsp;</p>
+          <div class="divider"></div>
+          <h3>От кого</h3>
+          <p id="saved-signature" class="signature-saved"></p>
+        </div>
+
+        <div id="wish-form-view" hidden>
+          <h2>Новогоднее пожелание</h2>
+          <label class="subtitle" for="wish">Напишите несколько тёплых слов</label>
+          <textarea id="wish" class="lines" maxlength="300" rows="7"></textarea>
+          <p class="counter"><span id="char-count">0</span>/300</p>
+          <div class="divider"></div>
+          <h3>От кого</h3>
+          <div class="signature-field">
+            <input id="signature" type="text" maxlength="60" placeholder=" " autocomplete="off">
+            <label for="signature">Вы можете оставить это поле пустым, и тогда открытка отправится анонимно</label>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="approved-view" class="approved-view" hidden>
+      <h2 id="approved-title">Ждёт отправления</h2>
+
+      <div class="envelope" aria-hidden="true">
+        <div class="envelope-flap"></div>
+
+        <div class="envelope-postmark">
+          <span class="postmark-club">КЛУБ КЛАССИЧЕСКОЙ<br>МУЗЫКИ МГУ</span>
+          <span class="postmark-main">НОВОГОДНЯЯ<br>ПОЧТА</span>
+          <span class="postmark-date">31.12.2026</span>
+        </div>
+
+        <img
+          class="envelope-seal"
+          src="assets/seal.png"
+          alt=""
+        >
+      </div>
+
+      <p id="approved-description">
+        Письмо запечатано и ждёт своего новогоднего адресата.
+        31 декабря Новогодняя почта доставит его!
+      </p>
+
+      <button id="open-card-button" class="action" type="button" hidden>
+        Открыть конверт
+      </button>
+    </section>
+
+    <section id="received-card-view" class="received-card-view" hidden>
+      <!-- Переключатель вариантов открыток: только в административной песочнице -->
+      <div id="sandbox-switcher" class="sandbox-switcher" hidden></div>
+
+      <div id="received-wish-card" class="postcard-wrap" hidden>
+        <section class="postcard received-postcard">
+          <h2>Новогоднее пожелание</h2>
+          <p id="received-wish-text" class="lines"></p>
+          <div class="divider"></div>
+          <h3>От кого</h3>
+          <p id="received-wish-signature" class="signature-saved"></p>
+        </section>
+      </div>
+
+      <div id="received-video-card" class="received-video-card" hidden>
+        <video
+          id="received-video"
+          controls
+          playsinline
+          preload="auto"
+        ></video>
+
+        <p id="received-video-caption" class="video-caption"></p>
+      </div>
+
+      <a id="download-card" class="card-download" hidden>
+        Скачать открытку
+      </a>
+    </section>
+
+    <p id="form-notice" class="notice" role="status"></p>
+
+    <button id="send-button" class="action" type="button" hidden>
+      Отправить пожелание
+    </button>
+
+    <button id="withdraw-button" class="action" type="button" hidden>
+      Отменить отправку
+    </button>
+
+    <div id="withdraw-confirm" class="confirm" hidden>
+      <p>
+        Вы действительно хотите отменить отправку? После этого можно написать
+        новое пожелание. Если не отправить новое, 31 декабря открытка Вам
+        не придёт.
+      </p>
+      <button id="confirm-withdraw-button" class="action" type="button">
+        Да, отменить
+      </button>
+      <button id="cancel-withdraw-button" class="action secondary" type="button">
+        Оставить
+      </button>
+    </div>
+
+    <p id="status" class="notice" role="status"></p>
+
+    <footer>
+      <img src="assets/logo.png?v=8" width="130" height="92" alt="Клуб классической музыки МГУ">
+    </footer>
+  </main>
+
+  <div id="success-modal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="success-title">
+      <h2 id="success-title">Письмо поступило на почту</h2>
+      <p>
+        Ваше пожелание принято и скоро отправится в путь!
+      </p>
+      <button id="success-close" class="action" type="button">
+        Хорошо
+      </button>
+    </div>
+  </div>
+
+  <div id="rejected-modal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="rejected-title">
+      <h2 id="rejected-title">Письмо не прошло сортировку</h2>
+      <p>
+        К сожалению, это пожелание не удалось отправить.
+        Попробуйте написать другое — Новогодняя почта будет рада новому письму!
+      </p>
+      <button id="new-button" class="action" type="button">
+        Написать новое пожелание
+      </button>
+    </div>
+  </div>
+
+  <audio id="background-audio" preload="none"></audio>
+</body>
+</html>
